@@ -7,15 +7,15 @@
     <name>easy-esign-api</name>
 
     <parent>
-        <groupId>io.github.attackingcat</groupId>
+        <groupId>org.glaer.esign</groupId>
         <artifactId>easy-esign</artifactId>
-        <version>1.1.1</version>
+        <version>4.1.1.1</version>
     </parent>
 
     <artifactId>easy-esign-api</artifactId>
     <packaging>jar</packaging>
-    <groupId>io.github.attackingcat</groupId>
-    <version>1.1.3</version>
+    <groupId>org.glaer.esign</groupId>
+    <version>4.1.1.1</version>
 
     <dependencies>
         <dependency>

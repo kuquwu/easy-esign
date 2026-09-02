@@ -96,23 +96,23 @@ ESignManager.clearExecute();
 由于个人精力有限，未覆盖到所有接口的开发和测试。如有需求，请fork后自行开发，欢迎pr，感谢。
 
 gradle:
-> implementation 'io.github.attackingcat:easy-esign-starter:1.1.1'
+> implementation 'org.glaer.esign:easy-esign-starter:4.1.1.1'
 >
 maven:
 
 ```xml
 
 <dependency>
-    <groupId>io.github.attackingcat</groupId>
+    <groupId>org.glaer.esign</groupId>
     <artifactId>easy-esign-starter</artifactId>
-    <version>1.1.3</version>
+    <version>4.1.1.1</version>
 </dependency>
 ```
 
-##### 更新内容，版本1.1.3
+##### 更新内容，版本 4.1.1.1
 
 1. 包结构修改，更快发布，版本统一。
-2. 日志支持log4j1.x，面向阿里云日志仓库（上古版本）。
+2. 日志统一使用 SLF4J 2.x，不再兼容 Log4j 1.x。
 3. 允许客户端配置覆盖，进行动态更新配置，使用动态配置更新的可以自定加载配置，线程安全。
 4. 错误码解释器引入了缓存和查询2秒超时。
 5. 全局和应用级别的超时时间、代理配置。
