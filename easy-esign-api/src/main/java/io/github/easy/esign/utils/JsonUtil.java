@@ -7,6 +7,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import io.github.easy.esign.error.ESignException;
 import io.github.easy.esign.struct.ESignResp;
 
+import java.util.List;
+
 public class JsonUtil {
     private static final ObjectMapper objectMapper = new ObjectMapper();
 
@@ -47,6 +49,18 @@ public class JsonUtil {
         try {
             JavaType type = objectMapper.getTypeFactory().constructParametricType(ESignResp.class, clazz);
             return objectMapper.readValue(text, type);
+        } catch (Exception e) {
+            throw new ESignException(e);
+        }
+    }
+
+    public static <T> ESignResp<List<T>> parseESignRespList(String text, Class<T> elementClass) {
+        try {
+            JavaType listType = objectMapper.getTypeFactory()
+                    .constructCollectionType(List.class, elementClass);
+            JavaType responseType = objectMapper.getTypeFactory()
+                    .constructParametricType(ESignResp.class, listType);
+            return objectMapper.readValue(text, responseType);
         } catch (Exception e) {
             throw new ESignException(e);
         }

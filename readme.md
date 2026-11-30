@@ -96,7 +96,7 @@ ESignManager.clearExecute();
 由于个人精力有限，未覆盖到所有接口的开发和测试。如有需求，请fork后自行开发，欢迎pr，感谢。
 
 gradle:
-> implementation 'org.glaer.esign:easy-esign-starter:4.1.1.1'
+> implementation 'org.glaer.esign:easy-esign-starter:4.1.1.2'
 >
 maven:
 
@@ -105,11 +105,11 @@ maven:
 <dependency>
     <groupId>org.glaer.esign</groupId>
     <artifactId>easy-esign-starter</artifactId>
-    <version>4.1.1.1</version>
+    <version>4.1.1.2</version>
 </dependency>
 ```
 
-##### 更新内容，版本 4.1.1.1
+##### 更新内容，版本 4.1.1.2
 
 1. 包结构修改，更快发布，版本统一。
 2. 日志统一使用 SLF4J 2.x，不再兼容 Log4j 1.x。

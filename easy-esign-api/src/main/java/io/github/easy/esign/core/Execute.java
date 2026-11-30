@@ -30,6 +30,7 @@ import static io.github.easy.esign.constant.HttpMethod.*;
 import static io.github.easy.esign.utils.DigestUtil.md5Digest;
 import static io.github.easy.esign.utils.DigestUtil.signatureBase64;
 import static io.github.easy.esign.utils.JsonUtil.parseESignResp;
+import static io.github.easy.esign.utils.JsonUtil.parseESignRespList;
 import static io.github.easy.esign.utils.JsonUtil.toJsonStr;
 
 public final class Execute {
@@ -80,6 +81,11 @@ public final class Execute {
     public <T> ESignResp<T> post(String path, Object request, Class<T> clazz) {
         String text = request(path, POST, toJsonStr(request));
         return parseESignResp(text, clazz);
+    }
+
+    public <T> ESignResp<List<T>> postForList(String path, Object request, Class<T> elementClass) {
+        String text = request(path, POST, toJsonStr(request));
+        return parseESignRespList(text, elementClass);
     }
 
     public <T> ESignResp<T> put(String path, Object request, Class<T> clazz) {

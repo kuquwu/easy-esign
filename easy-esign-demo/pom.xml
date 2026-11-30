@@ -45,7 +45,7 @@
         <dependency>
             <groupId>org.glaer.esign</groupId>
             <artifactId>easy-esign-starter</artifactId>
-            <version>4.1.1.1</version>
+            <version>4.1.1.2</version>
         </dependency>
     </dependencies>
 <!--    <repositories>-->

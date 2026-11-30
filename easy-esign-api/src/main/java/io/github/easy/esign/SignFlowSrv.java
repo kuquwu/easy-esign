@@ -9,6 +9,10 @@ import io.github.easy.esign.struct.sign.req.*;
 import io.github.easy.esign.struct.sign.resp.*;
 import io.github.easy.esign.utils.StrUtil;
 
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 /**
  * 签署
  */
@@ -76,6 +80,34 @@ public class SignFlowSrv extends AbstractSrv {
     public ESignResp<String> start(String signFlowId) {
         String path = "/v3/sign-flow/" + signFlowId + "/start";
         return execute().post(path, "", String.class);
+    }
+
+    /**
+     * 追加签署方和签署区
+     */
+    public ESignResp<List<SignFlowAppendSignFieldsResp>> appendSignFields(
+            String signFlowId, List<SignFlowCreateByFileReq.Signers> signers) {
+        String path = "/v3/sign-flow/" + signFlowId + "/signers/sign-fields";
+        Map<String, Object> request = new HashMap<>();
+        request.put("signers", signers);
+        return execute().postForList(path, request, SignFlowAppendSignFieldsResp.class);
+    }
+
+    /**
+     * 完结签署流程
+     */
+    public ESignResp<String> finish(String signFlowId) {
+        String path = "/v3/sign-flow/" + signFlowId + "/finish";
+        return execute().post(path, "", String.class);
+    }
+
+    /**
+     * 获取签署流程文件预览下载地址
+     */
+    public ESignResp<Map> previewFileDownloadUrl(String signFlowId, String fileId) {
+        String path = "/v3/sign-flow/" + signFlowId
+                + "/preview-file-download-url?docFileId=" + fileId;
+        return execute().get(path, Map.class);
     }
 
     /**

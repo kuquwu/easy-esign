@@ -14,6 +14,11 @@ public class ESignConfigs {
     String defaultConfigName;
 
     /**
+     * 异步回调通知地址
+     */
+    String notifyUrl;
+
+    /**
      * 打印banner
      * 非必选
      */

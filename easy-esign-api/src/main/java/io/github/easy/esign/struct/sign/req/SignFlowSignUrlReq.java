@@ -52,6 +52,14 @@ public class SignFlowSignUrlReq {
     Operator operator;
 
     /**
+     * 机构签署方
+     * <p>
+     * 一个流程中存在经办人代多个机构签署时，通过此参数分别获取对应机构的签署链接。
+     * orgId与orgName二选一传入（必须与发起签署时账号保持一致）
+     */
+    Organization organization;
+
+    /**
      * 重定向配置项
      */
     RedirectConfig redirectConfig;
@@ -85,6 +93,29 @@ public class SignFlowSignUrlReq {
          */
         String psnId;
 
+
+    }
+
+
+    /**
+     * 机构签署方
+     * <p>
+     * orgId与orgName二选一传入（必须与发起签署时账号保持一致）
+     */
+    @Data
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class Organization {
+
+        /**
+         * 机构账号ID
+         */
+        String orgId;
+
+        /**
+         * 机构名称
+         */
+        String orgName;
 
     }
 
