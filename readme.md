@@ -96,7 +96,7 @@ ESignManager.clearExecute();
 由于个人精力有限，未覆盖到所有接口的开发和测试。如有需求，请fork后自行开发，欢迎pr，感谢。
 
 gradle:
-> implementation 'org.glaer.esign:easy-esign-starter:4.1.1.2'
+> implementation 'org.glaer.esign:easy-esign-starter:4.1.3.1'
 >
 maven:
 
@@ -105,7 +105,7 @@ maven:
 <dependency>
     <groupId>org.glaer.esign</groupId>
     <artifactId>easy-esign-starter</artifactId>
-    <version>4.1.1.2</version>
+    <version>4.1.3.1</version>
 </dependency>
 ```
 

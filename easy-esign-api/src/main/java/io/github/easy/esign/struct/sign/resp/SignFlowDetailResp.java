@@ -1,7 +1,10 @@
 package io.github.easy.esign.struct.sign.resp;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 import io.github.easy.esign.struct.common.AuthConfig;
 import io.github.easy.esign.struct.common.NoticeConfig;
 
@@ -125,7 +128,50 @@ public class SignFlowDetailResp {
     public static class OrgSigner {
         private String orgId; // 机构账号ID
         private String orgName; // 机构名称
+        @JsonDeserialize(as = OrganizationTransactor.class)
         private PsnAccount transactor; // 经办人账号信息
+
+        /** 返回机构经办人的详情。 */
+        @JsonIgnore
+        public OrganizationTransactor getTransactorInfo() {
+            return transactor instanceof OrganizationTransactor info ? info : null;
+        }
+    }
+
+    @Data
+    @EqualsAndHashCode(callSuper = true)
+    public static class OrganizationTransactor extends PsnAccount {
+        private String psnId;
+        private String psnName;
+        private PsnAccount psnAccount;
+
+        @Override
+        public String getAccountMobile() {
+            return psnAccount == null ? super.getAccountMobile() : psnAccount.getAccountMobile();
+        }
+
+        @Override
+        public String getAccountEmail() {
+            return psnAccount == null ? super.getAccountEmail() : psnAccount.getAccountEmail();
+        }
+
+        @Override
+        public void setAccountMobile(String accountMobile) {
+            if (psnAccount == null) {
+                super.setAccountMobile(accountMobile);
+            } else {
+                psnAccount.setAccountMobile(accountMobile);
+            }
+        }
+
+        @Override
+        public void setAccountEmail(String accountEmail) {
+            if (psnAccount == null) {
+                super.setAccountEmail(accountEmail);
+            } else {
+                psnAccount.setAccountEmail(accountEmail);
+            }
+        }
     }
 
     @Data

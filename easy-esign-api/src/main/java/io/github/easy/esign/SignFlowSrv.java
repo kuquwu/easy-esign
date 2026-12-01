@@ -122,15 +122,18 @@ public class SignFlowSrv extends AbstractSrv {
      * 撤销签署流程
      */
     public ESignResp<String> revoke(SignFlowRevokeReq revokeReq) {
-        if (StrUtil.isBlank(revokeReq.getSignFlowId())) {
+        if (revokeReq == null || StrUtil.isBlank(revokeReq.getSignFlowId())) {
             throw new ESignException("签约流程ID不能为空");
         }
-        if (StrUtil.isNotBlank(revokeReq.getRevokeReason()) &&
-                revokeReq.getRevokeReason().length() >= 50) {
-            throw new ESignException("撤销原因长度过长");
-        }
+
         String path = "/v3/sign-flow/" + revokeReq.getSignFlowId() + "/revoke";
-        revokeReq.setSignFlowId(null);
-        return execute().post(path, "", String.class);
+        Map<String, String> body = new HashMap<>();
+        if (StrUtil.isNotBlank(revokeReq.getOperatorId())) {
+            body.put("operatorId", revokeReq.getOperatorId());
+        }
+        if (StrUtil.isNotBlank(revokeReq.getRevokeReason())) {
+            body.put("revokeReason", revokeReq.getRevokeReason());
+        }
+        return execute().post(path, body, String.class);
     }
 }
